@@ -1,9 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Chart, registerables } from 'chart.js';
-<<<<<<< HEAD
 import api from '../utils/api'; // Assuming api utils exists
-=======
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
 
 Chart.register(...registerables);
 
@@ -16,7 +13,6 @@ const Forecasting = () => {
     forecastPeriod: '1 Year',
     taxRate: 18
   });
-<<<<<<< HEAD
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showBreakdown, setShowBreakdown] = useState(false);
@@ -76,19 +72,6 @@ const Forecasting = () => {
   };
 
   const generateChart = (data) => {
-=======
-  const [showBreakdown, setShowBreakdown] = useState(false);
-  const chartRef = useRef(null);
-  const chartInstanceRef = useRef(null);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setShowBreakdown(true);
-    generateChart();
-  };
-
-  const generateChart = () => {
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
     if (chartInstanceRef.current) {
       chartInstanceRef.current.destroy();
     }
@@ -99,19 +82,11 @@ const Forecasting = () => {
     chartInstanceRef.current = new Chart(ctx, {
       type: 'line',
       data: {
-<<<<<<< HEAD
         labels: data.chartLabels,
         datasets: [
           {
             label: 'Demand Forecast',
             data: data.chartData,
-=======
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-        datasets: [
-          {
-            label: 'Demand Forecast',
-            data: [120, 190, 300, 500, 200, 300, 450, 600, 550, 400, 350, 280],
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
             borderColor: '#4cc9f0',
             backgroundColor: 'rgba(76, 201, 240, 0.1)',
             tension: 0.4
@@ -135,7 +110,6 @@ const Forecasting = () => {
     });
   };
 
-<<<<<<< HEAD
   const calculateCost = (quantity, unitCost) => {
     // Ensure quantity is a number
     const qty = typeof quantity === 'string' ? parseFloat(quantity.replace(/,/g, '')) : quantity;
@@ -152,21 +126,6 @@ const Forecasting = () => {
   };
 
   const subtotal = getSubtotal();
-=======
-  const materials = [
-    { name: 'Structural Steel', category: 'Tower Components', quantity: '8,400', unit: 'Metric Tons', confidence: '90%', unitCost: 15000 },
-    { name: 'Conductor Cable', category: 'Transmission Line', quantity: '4,550', unit: 'Kilometers', confidence: '94%', unitCost: 8500 },
-    { name: 'Insulators', category: 'Sub-station Fittings', quantity: '66,500', unit: 'Units', confidence: '92%', unitCost: 125 },
-    { name: 'Concrete', category: 'Foundation Materials', quantity: '315', unit: 'Cubic Meters', confidence: '87%', unitCost: 95 },
-    { name: 'Hardware & Fittings', category: 'Accessories', quantity: '17,500', unit: 'Units', confidence: '89%', unitCost: 50 }
-  ];
-
-  const calculateCost = (quantity, unitCost) => {
-    return (parseFloat(quantity.replace(/,/g, '')) * unitCost).toLocaleString('en-IN');
-  };
-
-  const subtotal = materials.reduce((sum, m) => sum + parseFloat(m.quantity.replace(/,/g, '')) * m.unitCost, 0);
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
   const taxes = subtotal * (formData.taxRate / 100);
   const total = subtotal + taxes;
 
@@ -182,7 +141,6 @@ const Forecasting = () => {
           <h3 className="text-lg font-semibold text-slate-800 mb-4">Forecast Parameters</h3>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-<<<<<<< HEAD
               <label className="block text-sm font-medium text-slate-700 mb-1">Upload Historical Data (CSV)</label>
               <input
                 type="file"
@@ -193,8 +151,6 @@ const Forecasting = () => {
               <p className="text-xs text-slate-400 mt-1">Columns: date (YYYY-MM-DD), quantity</p>
             </div>
             <div>
-=======
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
               <label htmlFor="budget" className="block text-sm font-medium text-slate-700">Project Budget (₹ Crores)</label>
               <input
                 type="number"
@@ -203,10 +159,7 @@ const Forecasting = () => {
                 onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                 className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm"
                 placeholder="e.g., 100"
-<<<<<<< HEAD
                 required
-=======
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
               />
             </div>
             <div>
@@ -275,7 +228,6 @@ const Forecasting = () => {
                 className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm"
               />
             </div>
-<<<<<<< HEAD
             <button
               type="submit"
               disabled={loading}
@@ -284,23 +236,14 @@ const Forecasting = () => {
               {loading ? 'Processing...' : 'Generate Forecast'}
             </button>
             {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-=======
-            <button type="submit" className="w-full bg-slate-800 text-white py-2.5 px-4 rounded-md hover:bg-slate-900 font-semibold transition-colors">
-              Generate Forecast
-            </button>
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           </form>
         </div>
 
         <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 lg:col-span-2">
-<<<<<<< HEAD
           <h3 className="text-lg font-semibold text-slate-800 mb-4">
             Demand Forecast Chart
             {forecastData?.modelInfo && <span className="ml-2 text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">Model: {forecastData.modelInfo}</span>}
           </h3>
-=======
-          <h3 className="text-lg font-semibold text-slate-800 mb-4">Demand Forecast Chart</h3>
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           <div className="h-96">
             {showBreakdown ? (
               <canvas ref={chartRef}></canvas>
@@ -318,11 +261,7 @@ const Forecasting = () => {
         </div>
       </div>
 
-<<<<<<< HEAD
       {showBreakdown && forecastData && (
-=======
-      {showBreakdown && (
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
         <div className="mt-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
           <h3 className="text-lg font-semibold text-slate-800 mb-4">Forecasted Material Breakdown</h3>
           <div className="overflow-x-auto">
@@ -338,7 +277,6 @@ const Forecasting = () => {
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-200">
-<<<<<<< HEAD
                 {forecastData.materials.map((material, idx) => (
                   <tr key={idx}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{material.name}</td>
@@ -346,15 +284,6 @@ const Forecasting = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{material.quantity.toLocaleString()}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{material.unit}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-teal-600 font-semibold">{material.confidence}%</td>
-=======
-                {materials.map((material, idx) => (
-                  <tr key={idx}>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{material.name}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{material.category}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{material.quantity}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{material.unit}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-teal-600 font-semibold">{material.confidence}</td>
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900 font-semibold text-right">₹{calculateCost(material.quantity, material.unitCost)}</td>
                   </tr>
                 ))}

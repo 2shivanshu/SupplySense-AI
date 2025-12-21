@@ -49,7 +49,6 @@ const HomePage = () => {
             <button onClick={() => scrollToSection('how-it-works')} className="text-gray-600 hover:text-blue-600 font-medium">Process</button>
             <button onClick={() => scrollToSection('benefits')} className="text-gray-600 hover:text-blue-600 font-medium">Benefits</button>
           </div>
-<<<<<<< HEAD
           <div className="flex items-center space-x-4">
             <button onClick={() => navigate('/login')} className="text-slate-600 hover:text-slate-900 font-semibold transition-colors">
               Sign In
@@ -57,12 +56,6 @@ const HomePage = () => {
             <button onClick={() => navigate('/signup')} className="bg-slate-800 text-white py-2 px-6 rounded-lg hover:bg-slate-900 font-semibold transition-transform duration-300 hover:scale-105">
               Sign Up
             </button>
-=======
-          <div className="flex items-center">
-            <button onClick={() => navigate('/login')} className="bg-slate-800 text-white py-2 px-6 rounded-lg hover:bg-slate-900 font-semibold transition-transform duration-300 hover:scale-105">
-              Sign In
-            </button>
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           </div>
         </nav>
       </header>
@@ -72,11 +65,7 @@ const HomePage = () => {
         <section id="hero-section" className="relative min-h-screen flex items-center overflow-hidden bg-slate-900">
           <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900/50 to-slate-900"></div>
           <div className="absolute top-0 left-0 w-full h-full bg-grid-slate-800 [mask-image:linear-gradient(0deg,#fff,rgba(255,255,255,0))]"></div>
-<<<<<<< HEAD
 
-=======
-          
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
             <div className="text-center md:text-left">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 leading-tight tracking-tight">
@@ -86,11 +75,7 @@ const HomePage = () => {
                 Accurately plan procurement, reduce costs, and avoid delays in critical projects across India.
               </p>
               <div className="mt-8 space-y-4 sm:space-y-0 sm:space-x-4 flex flex-col sm:flex-row justify-center md:justify-start">
-<<<<<<< HEAD
                 <button onClick={() => navigate('/signup')} className="bg-blue-600 text-white py-3 px-8 rounded-full font-semibold hover:bg-blue-700 transition text-lg shadow-lg hover:shadow-xl transform hover:scale-105">
-=======
-                <button onClick={() => navigate('/login')} className="bg-blue-600 text-white py-3 px-8 rounded-full font-semibold hover:bg-blue-700 transition text-lg shadow-lg hover:shadow-xl transform hover:scale-105">
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
                   Get Started
                 </button>
                 <button onClick={() => scrollToSection('the-challenge')} className="bg-white/10 text-white backdrop-blur-sm border border-white/20 py-3 px-8 rounded-full font-semibold hover:bg-white/20 transition text-lg">
@@ -102,7 +87,6 @@ const HomePage = () => {
               <svg className="w-full h-auto" viewBox="0 0 550 400" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-<<<<<<< HEAD
                     <feGaussianBlur stdDeviation="4" result="coloredBlur" />
                     <feMerge>
                       <feMergeNode in="coloredBlur" />
@@ -112,23 +96,11 @@ const HomePage = () => {
                   <linearGradient id="glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" style={{ stopColor: 'rgba(255, 255, 255, 0.5)' }} />
                     <stop offset="100%" style={{ stopColor: 'rgba(255, 255, 255, 0.1)' }} />
-=======
-                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                    <feMerge>
-                      <feMergeNode in="coloredBlur"/>
-                      <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                  </filter>
-                  <linearGradient id="glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{stopColor: 'rgba(255, 255, 255, 0.5)'}} />
-                    <stop offset="100%" style={{stopColor: 'rgba(255, 255, 255, 0.1)'}} />
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
                   </linearGradient>
                 </defs>
                 <g id="glassmorphism-window">
                   <rect x="25" y="25" width="500" height="350" rx="20" fill="rgba(255, 255, 255, 0.1)" stroke="url(#glass-border)" strokeWidth="1.5" />
                   <g id="header">
-<<<<<<< HEAD
                     <path d="M25 45C25 33.9543 33.9543 25 45 25H505C516.046 25 525 33.9543 525 45V80H25V45Z" fill="rgba(255, 255, 255, 0.05)" />
                     <circle cx="50" cy="52" r="6" fill="rgba(255, 255, 255, 0.2)" />
                     <circle cx="75" cy="52" r="6" fill="rgba(255, 255, 255, 0.2)" />
@@ -140,19 +112,6 @@ const HomePage = () => {
                     <rect x="50" y="160" width="450" height="12" rx="6" fill="rgba(255, 255, 255, 0.15)" />
                     <rect x="50" y="182" width="420" height="12" rx="6" fill="rgba(255, 255, 255, 0.15)" />
                     <rect x="50" y="204" width="380" height="12" rx="6" fill="rgba(255, 255, 255, 0.15)" />
-=======
-                    <path d="M25 45C25 33.9543 33.9543 25 45 25H505C516.046 25 525 33.9543 525 45V80H25V45Z" fill="rgba(255, 255, 255, 0.05)"/>
-                    <circle cx="50" cy="52" r="6" fill="rgba(255, 255, 255, 0.2)"/>
-                    <circle cx="75" cy="52" r="6" fill="rgba(255, 255, 255, 0.2)"/>
-                    <circle cx="100" cy="52" r="6" fill="rgba(255, 255, 255, 0.2)"/>
-                    <rect x="425" y="42" width="80" height="20" rx="10" fill="rgba(255, 255, 255, 0.2)"/>
-                  </g>
-                  <g id="content-placeholders">
-                    <rect x="50" y="110" width="180" height="24" rx="8" fill="rgba(255, 255, 255, 0.3)"/>
-                    <rect x="50" y="160" width="450" height="12" rx="6" fill="rgba(255, 255, 255, 0.15)"/>
-                    <rect x="50" y="182" width="420" height="12" rx="6" fill="rgba(255, 255, 255, 0.15)"/>
-                    <rect x="50" y="204" width="380" height="12" rx="6" fill="rgba(255, 255, 255, 0.15)"/>
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
                   </g>
                   <g id="graph" filter="url(#glow)">
                     <path d="M100 320 Q 150 260, 200 290 T 300 300 Q 350 310, 400 280 T 500 290" stroke="#4cc9f0" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
@@ -165,13 +124,8 @@ const HomePage = () => {
         </section>
 
         {/* Challenge Section */}
-<<<<<<< HEAD
         <section
           id="the-challenge"
-=======
-        <section 
-          id="the-challenge" 
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           ref={(el) => (sectionsRef.current[0] = el)}
           className="section-fade-in py-24 bg-white"
         >
@@ -198,13 +152,8 @@ const HomePage = () => {
         </section>
 
         {/* Solution Section */}
-<<<<<<< HEAD
         <section
           id="our-solution"
-=======
-        <section 
-          id="our-solution" 
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           ref={(el) => (sectionsRef.current[1] = el)}
           className="section-fade-in py-24 bg-slate-50"
         >
@@ -223,13 +172,8 @@ const HomePage = () => {
                 <div key={idx} className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <div className="flex justify-center items-center mb-4 h-14 w-14 rounded-full bg-blue-100 text-blue-600">
                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-<<<<<<< HEAD
                       <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
                       <path d="M22 12A10 10 0 0 0 12 2v10z" />
-=======
-                      <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
-                      <path d="M22 12A10 10 0 0 0 12 2v10z"/>
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
                     </svg>
                   </div>
                   <h3 className="text-xl font-semibold text-slate-800 mb-2">{feature.title}</h3>
@@ -241,13 +185,8 @@ const HomePage = () => {
         </section>
 
         {/* How It Works Section */}
-<<<<<<< HEAD
         <section
           id="how-it-works"
-=======
-        <section 
-          id="how-it-works" 
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           ref={(el) => (sectionsRef.current[2] = el)}
           className="section-fade-in py-24 bg-white"
         >
@@ -279,13 +218,8 @@ const HomePage = () => {
         </section>
 
         {/* Benefits Section */}
-<<<<<<< HEAD
         <section
           id="benefits"
-=======
-        <section 
-          id="benefits" 
->>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
           ref={(el) => (sectionsRef.current[3] = el)}
           className="section-fade-in py-24 bg-slate-50"
         >
