@@ -22,10 +22,9 @@ const getMaterials = async (req, res) => {
 
     // Data Isolation: If not admin, only show own materials
     // Assuming req.user is attached by auth middleware
-    if (req.user.role !== 'admin') {
+    if (req.user && req.user.role !== 'admin') {
       query.createdBy = req.user.id;
     }
-
     const materials = await Material.find(query).populate('supplier', 'name email');
 
     res.status(200).json({
@@ -73,8 +72,9 @@ const getMaterial = async (req, res) => {
 const createMaterial = async (req, res) => {
   try {
     // Assign createdBy to current user
-    req.body.createdBy = req.user.id;
-
+    if (req.user) {
+      req.body.createdBy = req.user.id;
+    }
     const material = await Material.create(req.body);
 
     res.status(201).json({

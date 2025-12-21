@@ -305,7 +305,6 @@ const generateForecast = async (req, res) => {
     });
   }
 };
-
 module.exports = {
   getForecasts,
   getForecast,

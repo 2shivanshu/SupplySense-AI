@@ -1,11 +1,16 @@
 import { useState } from 'react';
+<<<<<<< HEAD
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import api from '../utils/api';
+=======
+import { useNavigate } from 'react-router-dom';
+>>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+<<<<<<< HEAD
   const location = useLocation();
 
   const handleSubmit = async (e) => {
@@ -20,6 +25,18 @@ const LoginPage = () => {
     } catch (error) {
       console.error('Login error:', error);
       alert(error.response?.data?.error || 'Invalid credentials');
+=======
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Simple authentication check
+    if (username === 'admin' && password === 'password') {
+      // Store auth state (in a real app, use proper auth context/state management)
+      localStorage.setItem('isAuthenticated', 'true');
+      navigate('/app/dashboard');
+    } else {
+      alert('Invalid credentials. Use: admin / password');
+>>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
     }
   };
 
@@ -32,6 +49,7 @@ const LoginPage = () => {
           </svg>
         </div>
         <h2 className="text-3xl font-bold text-white">POWERGRID</h2>
+<<<<<<< HEAD
         <h2 className="text-3xl font-bold text-white">POWERGRID</h2>
         <p className="text-slate-400">Material Demand Forecasting System</p>
 
@@ -40,13 +58,20 @@ const LoginPage = () => {
             <p className="text-sm text-green-400">{location.state.message}</p>
           </div>
         )}
+=======
+        <p className="text-slate-400">Material Demand Forecasting System</p>
+>>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           <div>
             <label htmlFor="username" className="sr-only">Username</label>
             <input
               id="username"
               name="username"
+<<<<<<< HEAD
               type="email"
+=======
+              type="text"
+>>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -73,6 +98,7 @@ const LoginPage = () => {
           >
             Sign in
           </button>
+<<<<<<< HEAD
 
           <button
             type="button"
@@ -91,6 +117,12 @@ const LoginPage = () => {
         </form>
       </div>
     </div >
+=======
+          <p className="text-xs text-slate-500">Demo credentials: admin / password</p>
+        </form>
+      </div>
+    </div>
+>>>>>>> 032f9d9b792d3b9b6dfb2b4f40876995b01186fc
   );
 };
 
