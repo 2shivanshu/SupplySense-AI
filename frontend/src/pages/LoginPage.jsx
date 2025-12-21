@@ -5,21 +5,29 @@ import api from '../utils/api';
 const LoginPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError(''); // Clear previous errors
+
     try {
       // Backend authController expects 'username' field which can be email or username
       const response = await api.post('/auth/login', { username: username, password });
       localStorage.setItem('isAuthenticated', 'true');
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user', JSON.stringify(response.data));
-      navigate('/app/dashboard');
+      localStorage.setItem('token', response.data.data.token);
+      localStorage.setItem('user', JSON.stringify(response.data.data));
+
+      if (response.data.data.role === 'admin') {
+        navigate('/app/dashboard');
+      } else {
+        navigate('/app/user-dashboard');
+      }
     } catch (error) {
       console.error('Login error:', error);
-      alert(error.response?.data?.error || 'Invalid credentials');
+      setError(error.response?.data?.message || 'Invalid credentials');
     }
   };
 
@@ -31,8 +39,7 @@ const LoginPage = () => {
             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75" />
           </svg>
         </div>
-        <h2 className="text-3xl font-bold text-white">POWERGRID</h2>
-        <h2 className="text-3xl font-bold text-white">POWERGRID</h2>
+        <h2 className="text-3xl font-bold text-white">SUPPLYSENSEAI</h2>
         <p className="text-slate-400">Material Demand Forecasting System</p>
 
         {location.state?.message && (
@@ -40,6 +47,13 @@ const LoginPage = () => {
             <p className="text-sm text-green-400">{location.state.message}</p>
           </div>
         )}
+
+        {error && (
+          <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 rounded-md">
+            <p className="text-sm text-red-400">{error}</p>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           <div>
             <label htmlFor="username" className="sr-only">Username</label>
@@ -49,7 +63,10 @@ const LoginPage = () => {
               type="email"
               required
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) => {
+                setUsername(e.target.value);
+                setError(''); // Clear error when user starts typing
+              }}
               className="relative block w-full px-4 py-3 bg-slate-700 border border-slate-600 placeholder-slate-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-teal-400 sm:text-sm"
               placeholder="Username"
             />
@@ -62,7 +79,10 @@ const LoginPage = () => {
               type="password"
               required
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError(''); // Clear error when user starts typing
+              }}
               className="relative block w-full px-4 py-3 bg-slate-700 border border-slate-600 placeholder-slate-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-teal-400 sm:text-sm"
               placeholder="Password"
             />
@@ -72,17 +92,6 @@ const LoginPage = () => {
             className="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-md text-slate-900 bg-teal-400 hover:bg-teal-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-teal-500 transition-colors duration-300"
           >
             Sign in
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setUsername('admin@gmail.com');
-              setPassword('password123');
-            }}
-            className="w-full flex justify-center py-3 px-4 mt-3 border border-slate-600 text-sm font-semibold rounded-md text-slate-300 bg-transparent hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-slate-500 transition-colors duration-300"
-          >
-            Login as Admin
           </button>
 
           <p className="text-sm text-slate-500 mt-4">

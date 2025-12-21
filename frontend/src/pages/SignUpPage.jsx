@@ -24,12 +24,16 @@ const SignUpPage = () => {
             return;
         }
 
+        // All new accounts are created as admin
+        const finalRole = 'admin';
+
         try {
             const response = await api.post('/auth/register', {
                 username: formData.username,
                 email: formData.email,
                 fullName: formData.fullName,
-                password: formData.password
+                password: formData.password,
+                role: finalRole
             });
 
             navigate('/login', { state: { message: 'Account created successfully! Please log in.' } });
@@ -93,6 +97,10 @@ const SignUpPage = () => {
                         className="w-full px-4 py-3 bg-slate-700 border border-slate-600 placeholder-slate-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-teal-400"
                         placeholder="Confirm Password"
                     />
+
+                    <div className="text-center mb-4">
+                        <p className="text-slate-300 text-sm">Account will be created with Admin privileges</p>
+                    </div>
 
                     <button
                         type="submit"
