@@ -1,3 +1,4 @@
+/* eslint-env node */
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
@@ -66,4 +67,5 @@ process.on('unhandledRejection', (err, promise) => {
 });
 
 module.exports = app;
+
 
